@@ -1,8 +1,11 @@
 // Integrity of the crystal-systems data: counts, cross-references, sources.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import {
-  FAMILIES, SYSTEMS, CLASSES, BRAVAIS, CENTRING, FORMS, MINERALS, CONFUSIONS, FIXES,
+  FAMILIES, SYSTEMS, CLASSES, CLASS_DETAILS, BRAVAIS, BRAVAIS_MATRIX, MATRIX_CENTRINGS,
+  CENTRING, FORMS, MINERALS, AMORPHOUS, CHEM, CONFUSIONS, FIXES,
 } from '../site/tabs/crystals/js/data.js';
 import { SOURCES } from '../site/tabs/crystals/js/sources.js';
 
@@ -10,6 +13,7 @@ const SRC = new Set(SOURCES.map((s) => s.id));
 const SYS = new Map(SYSTEMS.map((s) => [s.id, s]));
 const MIN = new Map(MINERALS.map((m) => [m.id, m]));
 const FAM = new Map(FAMILIES.map((f) => [f.id, f]));
+const IMG = new URL('../site/tabs/crystals/img/', import.meta.url);
 
 test('crystals: the canonical counts', () => {
   assert.equal(FAMILIES.length, 6);
@@ -17,7 +21,9 @@ test('crystals: the canonical counts', () => {
   assert.equal(CLASSES.length, 32);
   assert.equal(BRAVAIS.length, 14);
   assert.equal(FORMS.length, 4);
-  assert.equal(MINERALS.length, 28);
+  assert.equal(MINERALS.length, 39);
+  assert.equal(AMORPHOUS.length, 3);
+  assert.equal(MINERALS.filter((m) => m.chem).length, 25);
 });
 
 test('crystals: families group the systems and their counts add up', () => {
@@ -139,4 +145,75 @@ test('crystals: source ids are unique and have full URLs', () => {
     assert.match(s.url, /^https:\/\//, s.id);
     assert.ok(s.text.length > 20, s.id);
   }
+});
+
+test('crystals: families and systems carry the sheet descriptions', () => {
+  for (const f of FAMILIES) {
+    assert.ok(f.description?.en && f.description?.fr, f.id);
+    assert.ok(f.latticeSystem?.en && f.latticeSystem?.fr, f.id);
+  }
+  for (const s of SYSTEMS) {
+    assert.ok(s.intuition?.en && s.intuition?.fr, s.id);
+    assert.ok(s.hmOrder?.en && s.hmOrder?.fr, s.id);
+    assert.ok(s.latticeSystem?.en && s.latticeSystem?.fr, s.id);
+    assert.match(s.plate, /^[a-z]+-forms\.png$/, s.id);
+    assert.ok(existsSync(fileURLToPath(new URL(s.plate, IMG))), `${s.id} plate ${s.plate}`);
+  }
+});
+
+test('crystals: every class has a Pearson symbol and typical forms', () => {
+  const keys = CLASSES.map((c) => `${c.sys}:${c.id}`);
+  assert.deepEqual(Object.keys(CLASS_DETAILS).sort(), keys.sort());
+  for (const c of CLASSES) {
+    const d = CLASS_DETAILS[`${c.sys}:${c.id}`];
+    assert.ok(d, `${c.sys}:${c.id}`);
+    assert.match(d.pearson, /^[amothc][PSCIFR]$/, `${c.sys}:${c.id}`);
+    assert.ok(d.forms.en && d.forms.fr, `${c.sys}:${c.id}`);
+  }
+});
+
+test('crystals: the Bravais matrix matches the 14 lattices', () => {
+  assert.equal(BRAVAIS_MATRIX.length, 7);
+  assert.deepEqual(BRAVAIS_MATRIX.map((r) => r.sys), SYSTEMS.map((s) => s.id));
+  for (const row of BRAVAIS_MATRIX) {
+    assert.ok(SYS.has(row.sys), row.sys);
+    for (const c of row.centrings) assert.ok(MATRIX_CENTRINGS.includes(c) && CENTRING[c], `${row.sys}:${c}`);
+  }
+  for (const row of BRAVAIS_MATRIX) {
+    if (row.sys === 'trigonal') continue;
+    assert.equal(BRAVAIS.filter((b) => b.sys === row.sys).length, row.centrings.length, row.sys);
+  }
+  // Trigonal shares the hexagonal P lattice; its own Bravais entry is hR.
+  const trigonal = BRAVAIS_MATRIX.find((r) => r.sys === 'trigonal');
+  assert.deepEqual(trigonal.centrings, ['P', 'R']);
+  assert.ok(BRAVAIS.some((b) => b.sys === 'trigonal' && b.centring === 'R'));
+  assert.ok(BRAVAIS.some((b) => b.sys === 'hexagonal' && b.centring === 'P'));
+  // 15 system-centring pairs, 14 lattices: hP is counted in both rows.
+  assert.equal(BRAVAIS_MATRIX.reduce((n, r) => n + r.centrings.length, 0), 15);
+  assert.equal(BRAVAIS.length, 14);
+});
+
+test('crystals: the sheet mineral data are complete and sourced', () => {
+  for (const key of Object.keys(CHEM)) {
+    assert.ok(CHEM[key].en && CHEM[key].fr, key);
+  }
+  for (const m of MINERALS.filter((x) => x.chem)) {
+    assert.ok(CHEM[m.chem], `${m.id}: chem ${m.chem}`);
+    assert.ok(m.hardness, `${m.id}: hardness`);
+    assert.ok(m.density, `${m.id}: density`);
+    assert.ok(m.fluor?.en && m.fluor?.fr, `${m.id}: fluorescence`);
+    assert.ok(m.origin?.en && m.origin?.fr, `${m.id}: origin`);
+    assert.ok(SRC.has(m.src), `${m.id}: source`);
+  }
+  for (const m of AMORPHOUS) {
+    assert.equal(m.sys, undefined, `${m.id} is amorphous`);
+    assert.ok(CHEM[m.chem], `${m.id}: chem`);
+    assert.ok(m.hardness && m.density, m.id);
+    assert.ok(m.fluor?.en && m.fluor?.fr, m.id);
+    assert.ok(m.origin?.en && m.origin?.fr, m.id);
+    assert.ok(m.forms?.en && m.forms?.fr, m.id);
+    assert.ok(m.cleavage?.en && m.cleavage?.fr, m.id);
+    assert.ok(SRC.has(m.src), `${m.id}: source ${m.src}`);
+  }
+  assert.equal(MINERALS.filter((m) => m.chem).length + AMORPHOUS.length, 28);
 });

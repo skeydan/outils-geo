@@ -100,10 +100,15 @@ The path is kept in the route as answer ids (`#/rocks?p=coherent.none.crystals`)
   `site/tabs/crystals/`). The seven systems, each with a unit cell drawn from
   its a, b, c, α, β, γ and a schematic of its rotation axes; the six crystal
   families and why the hexagonal family holds two systems; the 14 Bravais
-  lattices; the 32 crystal classes with Hermann–Mauguin and Schönflies
-  symbols; Miller indices and four common forms (cube, octahedron,
-  hexagonal prism, rhombohedron); a filterable table of 28 reference minerals
-  with system, class, space group, habit, cleavage and source; a step-by-step
+  lattices and the centrings available in each system; the 32 crystal classes
+  with Hermann–Mauguin, Schönflies, typical forms, Pearson symbol, symmetry
+  elements and a checked mineral example; Miller indices and four common forms
+  (cube, octahedron, hexagonal prism, rhombohedron); the seven plates of forms
+  reproduced from the course sheet; a filterable table of 39 reference minerals
+  with system, class, space group, habit, cleavage and source; a chemical
+  classification table (hardness, density, fluorescence, occurrence) keeping
+  all 28 entries of the sheet; a comparison table of the seven systems; a
+  print/PDF view (data sheet + comparison table + sources); a step-by-step
   method for finding the system of a hand specimen; common confusions
   (isometric = cubic, rhombohedral is a lattice setting, 32 point groups vs
   230 space groups, habit is not proof); and the corrections made to the
@@ -111,17 +116,24 @@ The path is kept in the route as answer ids (`#/rocks?p=coherent.none.crystals`)
   to compare the seven shapes on screen, while the constraints (equalities,
   right angles, 120°) are the real content.
   - **Corrections**: the trigonal cell given as a tetragonal one; the five
-    trigonal classes placed under “hexagonal”; pyrite in 4̄3m (it is m3̄);
-    gypsum as P2₁/c (it is I2/a); ferroselite as cubic P2₁3 (it is
-    orthorhombic); anapaite's formula; and many repeated or wrong mineral
-    examples (quartz, beryl, zircon, rutile, topaz, olivine, andradite…).
+    trigonal classes placed under “hexagonal”; pyrite in 23 and 2/m3̄ (it is
+    m3̄); gypsum as P2₁/c (it is I2/a); “ferrosélénite” as cubic P2₁3 (it is
+    ferroselite, orthorhombic Pnnm); anapaite's formula, hardness and density;
+    talc as triclinic 1̄ (it is usually monoclinic 2/m); heulandite as C2/c
+    (heulandite-Ca is C2/m); chalcedony as a single crystal; the class name
+    “rhombohedral 3̄m”; the “20 minerals” heading (the sheet lists 28); the
+    triclinic “no constraint”; several form indices (pinacoids called prisms,
+    hextetrahedra indexed {110}); and many repeated or wrong mineral examples.
     Every correction is sourced in the tab and in the feedback file.
   - **Structure**: the data are in `js/data.js` (systems, families, Bravais
-    lattices, classes, forms, minerals, confusions, fixes); `js/draw.js`
-    builds the SVGs from the cell parameters; `tests/crystals.test.mjs`
-    checks the counts and every cross-reference.
+    lattices and matrix, classes and class forms, forms, minerals, amorphous
+    solids, chemical classes, confusions, fixes); `js/draw.js` builds the SVGs
+    from the cell parameters; `img/` holds the seven plates extracted from the
+    course sheet; `tests/crystals.test.mjs` checks the counts, cross-references
+    and that every plate file exists.
 
-The state is kept in the route (`#/crystals?s=trigonal&m=trigonal`).
+The state is kept in the route (`#/crystals?s=trigonal&m=trigonal`; add
+`&v=table` for the comparison-table view).
 
 ## How the chemistry is done
 
@@ -212,8 +224,12 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
 - `tests/crystals.test.mjs`: six families and seven systems; 32 classes and
   14 Bravais lattices; the family counts add up (32 classes, 230 space
   groups, 14 lattices); every class assigned to exactly one system; every
-  mineral's system and class agree and every mineral appears in its
-  system's examples; forms, confusions and fixes cite known sources.
+  class has a Pearson symbol and typical forms; the Bravais matrix matches
+  the lattices (the hexagonal P lattice is shared); every mineral's system
+  and class agree and every mineral appears in its system's examples; the 25
+  crystalline and 3 amorphous entries of the sheet have complete chemical
+  data and sources; every plate file exists; forms, confusions and fixes cite
+  known sources.
 - `scripts/e2e.mjs`: screenshots (desktop and phone, light and dark, French
   and English, into `/tmp/geo-shots`); the tab bar (ARIA roles and links,
   keyboard, tab label and title in both languages, 44 px tab on a phone);
@@ -268,10 +284,11 @@ site/
   tabs/rocks/js/drawings.js        our schematic SVG drawings
   tabs/rocks/js/app.js             the tab: mount(), one question at a time
   tabs/rocks/img/                  photos, resized WebP
-  tabs/crystals/js/data.js         systems, families, Bravais lattices, classes, forms, minerals
+  tabs/crystals/js/data.js         systems, families, Bravais lattices and matrix, classes, forms, minerals, amorphous solids, chemical classes
   tabs/crystals/js/sources.js      sources and the corrections to the course notes
   tabs/crystals/js/draw.js         unit cells, symmetry sketches and forms (our SVG)
-  tabs/crystals/js/app.js          the tab: mount(), system selector, filters
+  tabs/crystals/js/app.js          the tab: mount(), system selector, comparison table, filters, print view
+  tabs/crystals/img/               seven plates of forms extracted from the course sheet
 deploy/default.conf.template nginx config
 tests/                       node:test unit tests
 scripts/                     e2e browser checks, data-base check

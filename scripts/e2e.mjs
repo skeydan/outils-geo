@@ -37,6 +37,10 @@ async function newPage(device, scheme, lang) {
 const settle = (page) => page.waitForTimeout(250);
 const hero = (page) => page.textContent('#w-result');
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+// Same check against the layout viewport. On a phone, innerWidth can grow to
+// the content width, which hides a horizontal overflow; clientWidth stays at
+// the viewport width, so this stricter version catches it.
+const viewportOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 // ---------------------------------------------------------------- screenshots
 for (const device of Object.keys(devices)) {
@@ -267,8 +271,8 @@ for (const device of Object.keys(devices)) {
   ok((await page.$$eval('.cx-classes tbody tr', (r) => r.length)) === 32, '32 classes listed');
   ok((await page.$$('.cx-classes-group')).length === 7, 'classes grouped by system');
   ok((await page.$$('.cx-form-svg')).length === 4, 'four forms drawn');
-  ok((await page.$$('.cx-minerals tbody tr')).length === 28, '28 minerals listed');
-  ok(/28 of 28 minerals shown/.test(await page.textContent('#cx-minerals')), 'mineral count line');
+  ok((await page.$$('.cx-minerals tbody tr')).length === 39, '39 minerals listed');
+  ok(/39 of 39 minerals shown/.test(await page.textContent('#cx-minerals')), 'mineral count line');
 
   // A system tab: cell, constraints, classes and the route.
   await page.click('#cx-tab-trigonal');
@@ -293,22 +297,41 @@ for (const device of Object.keys(devices)) {
   await page.click('.cx-sys-panel .cx-chip:has-text("Kyanite")');
   await settle(page);
   ok(new URL(page.url()).hash === '#/crystals?s=triclinic&m=triclinic', `example route: ${page.url()}`);
-  ok((await page.$$('.cx-minerals tbody tr')).length === 2, 'two triclinic minerals');
+  ok((await page.$$('.cx-minerals tbody tr')).length === 3, 'three triclinic minerals');
   ok((await page.textContent('.cx-minerals tbody')).includes('Kyanite'), 'kyanite in the table');
 
   // Filter by system and search by name.
   await page.selectOption('#cx-min-sys', 'cubic');
   await settle(page);
-  ok((await page.$$('.cx-minerals tbody tr')).length === 6, 'six cubic minerals');
-  ok(/6 of 28 minerals shown/.test(await page.textContent('#cx-minerals')), 'count in English');
+  ok((await page.$$('.cx-minerals tbody tr')).length === 8, 'eight cubic minerals');
+  ok(/8 of 39 minerals shown/.test(await page.textContent('#cx-minerals')), 'count in English');
   await page.fill('#cx-min-q', 'pyrite');
   await settle(page);
   ok((await page.$$('.cx-minerals tbody tr')).length === 1, 'search narrows to one mineral');
   ok((await page.textContent('.cx-minerals tbody')).includes('Pyrite'), 'pyrite found');
   await page.fill('#cx-min-q', '');
   await settle(page);
-  ok((await page.$$('.cx-minerals tbody tr')).length === 6, 'search cleared');
+  ok((await page.$$('.cx-minerals tbody tr')).length === 8, 'search cleared');
   await page.screenshot({ path: `${SHOTS}/crystals-interact-en.png`, fullPage: true });
+
+  // Comparison table view, deep link and print layout.
+  ok((await page.$$('.cx-viewtoggle button')).length === 2, 'two display modes');
+  await page.click('.cx-viewtoggle button:has-text("Comparison table")');
+  await settle(page);
+  ok((await page.$$('.cx-sys-host .cx-compare tbody tr')).length === 7, 'seven systems in the comparison table');
+  ok(new URL(page.url()).hash.includes('v=table'), `table route: ${page.url()}`);
+  await page.click('.cx-sys-host .cx-compare tbody tr:first-child button:has-text("Open")');
+  await settle(page);
+  ok(!new URL(page.url()).hash.includes('v=table'), 'opening a data sheet leaves the table view');
+  ok((await page.textContent('.cx-sys-name')).trim().startsWith('Triclinic'), 'data sheet opened from the table');
+  ok(await page.isVisible('.cx-pdf-btn'), 'PDF export button present');
+  await page.emulateMedia({ media: 'print' });
+  ok(await page.isVisible('.cx-print'), 'print block visible under print media');
+  ok(!(await page.isVisible('#cx-intro')), 'screen-only sections hidden for print');
+  ok((await page.$$('.cx-print .cx-compare tbody tr')).length === 7, 'print block has the comparison table');
+  ok((await page.$$('.cx-print .sources li')).length > 20, 'print block has the sources');
+  await page.emulateMedia({ media: 'screen' });
+  await page.screenshot({ path: `${SHOTS}/crystals-table-print-en.png`, fullPage: true });
 
   // Language and theme keep the route and the filters.
   const before = page.url();
@@ -318,7 +341,7 @@ for (const device of Object.keys(devices)) {
   ok((await page.title()) === 'Systèmes cristallins · outils-geo', `French page title: ${await page.title()}`);
   ok((await page.textContent('#tabs [role="tab"][aria-selected="true"]')) === 'Systèmes cristallins', 'French tab label');
   ok((await page.textContent('.cx-sys-name')).trim().startsWith('Triclinique'), 'French system name');
-  ok(/6 minéraux sur 28 affichés/.test(await page.textContent('#cx-minerals')), 'French count');
+  ok(/8 minéraux sur 39 affichés/.test(await page.textContent('#cx-minerals')), 'French count');
   ok(page.url() === before, `language keeps the route: ${page.url()}`);
   await page.click('[data-theme-btn]');
   ok((await page.getAttribute('html', 'data-theme')) === 'dark', 'crystals dark theme');
@@ -335,7 +358,7 @@ for (const device of Object.keys(devices)) {
   const { ctx, page } = await newPage('phone', 'dark', 'fr');
   await page.goto(`${BASE}/#/crystals?s=hexagonal&m=hexagonal`, { waitUntil: 'networkidle' });
   await settle(page);
-  ok((await overflow(page)) <= 0, `crystals phone overflow ${await overflow(page)}`);
+  ok((await viewportOverflow(page)) <= 0, `crystals phone overflow ${await viewportOverflow(page)}`);
   ok((await page.$$('.cx-minerals tbody tr')).length === 2, 'two hexagonal minerals on phone');
   await page.evaluate(() => document.querySelector('.cx-sys-tabs').scrollIntoView({ block: 'center' }));
   await settle(page);
@@ -343,7 +366,7 @@ for (const device of Object.keys(devices)) {
   await settle(page);
   ok((await page.getAttribute('#cx-tab-cubic', 'aria-selected')) === 'true', 'phone system tab tap');
   ok(new URL(page.url()).hash === '#/crystals?s=cubic&m=hexagonal', `phone route: ${page.url()}`);
-  ok((await overflow(page)) <= 0, 'crystals phone overflow after tap');
+  ok((await viewportOverflow(page)) <= 0, 'crystals phone overflow after tap');
   await page.screenshot({ path: `${SHOTS}/crystals-phone-fr.png`, fullPage: true });
   await ctx.close();
 }
