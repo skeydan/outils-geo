@@ -5,7 +5,7 @@
 import { lang } from '../../../assets/site.js';
 import { h, citer } from '../../../assets/ui.js';
 import { KEY, ROCKS, TESTS, FAMILIES } from './data.js';
-import { SOURCES, COMPARED, FIXES } from './sources.js';
+import { SOURCES, COMPARED } from './sources.js';
 import { PHOTOS } from './photos.js';
 import { walk, pathsToRocks, parsePath, formatPath } from './walk.js';
 import { picto, drawing } from './drawings.js';
@@ -160,15 +160,13 @@ function howToUse() {
 function aboutView() {
   return h('section', { class: 'card', id: 'rk-about' },
     h('h2', { text: T('About this key', 'À propos de cette clé') }),
-    h('p', {}, T('Our own synthesis, written for this site. It is inspired by the video “CLÉ de DÉTERMINATION des PRINCIPALES ROCHES” (2020) of the French YouTube channel GÉO Logique (Yves Hardouin), which we thank: we started from a hand-drawn flow chart summarising it and kept its spirit (the acid test early, then the structure, then minerals and colour), but reworked its structure as listed below. Then we compared it with the keys and classifications listed in the table, and sourced every criterion.', 'Notre propre synthèse, écrite pour ce site. Elle s’inspire de la vidéo « CLÉ de DÉTERMINATION des PRINCIPALES ROCHES » (2020) de la chaîne YouTube française GÉO Logique (Yves Hardouin), que nous remercions : nous sommes partis d’un organigramme dessiné à la main qui la résume et en avons gardé l’esprit (le test à l’acide tôt, puis la structure, puis les minéraux et la couleur), mais nous en avons remanié la structure comme listé ci-dessous. Puis nous l’avons comparée aux clés et classifications du tableau, et chaque critère est sourcé.'), ' ', ...cite('geologiques')),
-    h('h3', { text: T('What we changed in the starting key', 'Ce que nous avons changé dans la clé de départ') }),
-    h('ul', { class: 'rk-fixes' }, ...FIXES.map((f) => h('li', {}, h('strong', { text: tr(f.what) }), ' ', tr(f.how), f.src?.length ? ' ' : null, ...(f.src?.length ? cite(...f.src) : [])))),
+    h('p', {}, T('This key uses observable properties and simple tests. Every criterion is linked to a published source, and the result cards explain when a hand specimen is not enough. The educational video “CLÉ de DÉTERMINATION des PRINCIPALES ROCHES” (2020) by GÉO Logique (Yves Hardouin, with Fabrice Redois) is credited as a general resource on rock identification.', 'Cette clé repose sur des propriétés observables et des tests simples. Chaque critère renvoie à une source publiée et les fiches expliquent quand l’examen de l’échantillon à main ne suffit pas. La vidéo éducative « CLÉ de DÉTERMINATION des PRINCIPALES ROCHES » (2020) de GÉO Logique (Yves Hardouin, avec Fabrice Redois) est créditée comme ressource générale sur l’identification des roches.'), ' ', ...cite('geologiques')),
     h('h3', { text: T('Keys and classifications compared', 'Clés et classifications comparées') }),
     h('div', { class: 'table-scroll' }, h('table', { class: 'data rk-compared' },
-      h('thead', {}, h('tr', {}, h('th', { text: T('Key or reference', 'Clé ou référence') }), h('th', { text: T('Order of the criteria', 'Ordre des critères') }), h('th', { text: T('What we took', 'Ce que nous en avons retenu') }))),
-      h('tbody', {}, ...COMPARED.map((c) => h('tr', {}, h('td', {}, tr(c.name), ' ', ...cite(c.src)), h('td', { text: tr(c.order) }), h('td', { text: tr(c.took) })))))),
+      h('thead', {}, h('tr', {}, h('th', { text: T('Key or reference', 'Clé ou référence') }), h('th', { text: T('Order of the criteria', 'Ordre des critères') }), h('th', { text: T('Identification relevance', 'Pertinence pour l’identification') }))),
+      h('tbody', {}, ...COMPARED.map((c) => h('tr', {}, h('td', {}, tr(c.name), ' ', ...cite(c.src)), h('td', { text: tr(c.order) }), h('td', { text: tr(c.relevance) })))))),
     h('h3', { text: T('Why one question at a time', 'Pourquoi une question à la fois') }),
-    h('p', {}, T('Most keys we compared start by sorting the rock into its family, from its texture, its layers or its orientation, often with the acid test early, because these need almost no equipment. Hardness and colour come later, inside a family, where they mean something: colour alone is a poor guide, as it is unreliable for many minerals.', 'La plupart des clés comparées commencent par ranger la roche dans sa famille, d’après sa texture, ses couches ou son orientation, souvent avec le test à l’acide tôt, parce que cela ne demande presque aucun matériel. La dureté et la couleur viennent ensuite, à l’intérieur d’une famille, là où elles ont un sens : la couleur seule guide mal, car elle est trompeuse pour bien des minéraux.'), ' ', ...cite('cnpf', 'msa-key', 'frankfurt', 'earle-ch2')));
+    h('p', {}, T('Many identification keys begin by assigning the rock to a family from its texture, layers or orientation, often with an early acid test because these observations need almost no equipment. Hardness and colour come later, within a family, where they are informative: colour alone is a poor guide because it is unreliable for many minerals.', 'De nombreuses clés d’identification commencent par ranger la roche dans sa famille d’après sa texture, ses couches ou son orientation, souvent avec un test à l’acide précoce qui ne demande presque aucun matériel. La dureté et la couleur interviennent ensuite, au sein d’une famille, où elles sont informatives : la couleur seule guide mal, car elle est trompeuse pour bien des minéraux.'), ' ', ...cite('cnpf', 'msa-key', 'frankfurt', 'earle-ch2')));
 }
 
 function testsView() {
@@ -181,7 +179,7 @@ function creditsView() {
   const used = Object.entries(PHOTOS);
   return h('section', { class: 'card sources', id: 'rk-credits' },
     h('h2', { text: T('Photo credits', 'Crédits des photos') }),
-    h('p', { class: 'small muted', text: T('All photos come from Wikimedia Commons under the licence named; we only resized and recompressed them. Drawings are our own.', 'Toutes les photos viennent de Wikimedia Commons, sous la licence indiquée ; nous les avons seulement redimensionnées et recompressées. Les dessins sont les nôtres.') }),
+    h('p', { class: 'small muted', text: T('Photos come from Wikimedia Commons under the licence named for each image; resized and recompressed versions are used.', 'Les photos viennent de Wikimedia Commons, sous la licence indiquée pour chaque image ; des versions redimensionnées et recompressées sont utilisées.') }),
     h('ol', {}, ...used.map(([, p]) => h('li', {}, `${tr(p.alt)}: ${p.author}, `,
       h('a', { href: p.licenceUrl, rel: 'noopener license', target: '_blank', text: p.licence }), ', ',
       h('a', { href: p.page, rel: 'noopener', target: '_blank', text: p.title })))));
@@ -198,7 +196,7 @@ function build() {
     testsView(),
     aboutView(),
     h('section', { class: 'card sources', id: 'rk-sources' }, h('h2', { text: 'Sources' }), list(),
-      h('p', { class: 'small muted', text: T('Texts and drawings on this page are our own; facts and thresholds come from the sources listed, and no text was copied from them.', 'Les textes et dessins de cette page sont les nôtres ; les faits et les seuils viennent des sources listées, sans texte recopié.') })),
+      h('p', { class: 'small muted', text: T('Facts and thresholds come from the sources listed.', 'Les faits et les seuils viennent des sources listées.') })),
     creditsView()));
   stepView();
 }

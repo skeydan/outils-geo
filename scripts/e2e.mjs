@@ -450,7 +450,8 @@ for (const device of Object.keys(devices)) {
   ok((await page.$$('#rk-tests svg')).length >= 10, 'drawings in the tests');
   ok((await page.$$('#rk-sources li')).length >= 30, 'sources listed');
   ok((await page.$$('#rk-credits li')).length >= 40, 'photo credits listed');
-  ok((await page.$$('#rk-about .rk-fixes li')).length >= 10, 'fixes of the starting key listed');
+  ok((await page.$$('#rk-about .rk-compared tbody tr')).length >= 6, 'reference keys and classifications listed');
+  ok(/micas are not metallic minerals/.test(await page.textContent('#rk-tests')), 'lustre note explains mica behaviour');
   // Language keeps the path.
   await page.goto(`${BASE}/#/rocks?p=coherent.fizz.fine.marl`, { waitUntil: 'networkidle' });
   await page.click('[data-lang-btn="fr"]');

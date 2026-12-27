@@ -1,6 +1,6 @@
 // The rock key: questions (nodes), the tests they use, and the rocks they
-// lead to. Our own wording; every answer, test and rock cites its sources
-// (ids in sources.js). Checked by tests/rocks.test.mjs (every node reached,
+// lead to. Every answer, test and rock cites its sources (ids in sources.js).
+// Checked by tests/rocks.test.mjs (every node reached,
 // no cycle, unique answer ids, every rock reached, every source known,
 // English and French everywhere).
 
@@ -114,7 +114,7 @@ export const TESTS = {
   },
   porphyritic: {
     title: { en: 'Large crystals in a fine mass (porphyritic texture)', fr: 'De grands cristaux dans une pâte fine (texture porphyrique)' },
-    how: { en: 'Some volcanic rocks show scattered large crystals (phenocrysts), a few millimetres long, in a mass too fine to resolve. The large crystals grew slowly deep down, the fine mass cooled fast at the surface. This is what “few minerals in a matrix” means in some keys.', fr: 'Certaines roches volcaniques montrent de grands cristaux épars (phénocristaux), de quelques millimètres, dans une pâte trop fine pour être résolue. Les grands cristaux ont grandi lentement en profondeur, la pâte a refroidi vite en surface. C’est ce que certaines clés appellent « minéraux rares dans une matrice ».' },
+    how: { en: 'Some volcanic rocks show scattered large crystals (phenocrysts), a few millimetres long, in a mass too fine to resolve. The large crystals grew slowly deep down, while the fine mass cooled fast at the surface: this is a porphyritic texture.', fr: 'Certaines roches volcaniques montrent de grands cristaux épars (phénocristaux), de quelques millimètres, dans une pâte trop fine pour être résolue. Les grands cristaux ont grandi lentement en profondeur, tandis que la pâte a refroidi vite en surface : c’est une texture porphyrique.' },
     drawing: 'porphyritic',
     src: ['earle-3-3'],
   },
@@ -678,7 +678,7 @@ export const ROCKS = {
     look: { en: 'Visible glittering mica flakes, all parallel, silvery (muscovite) or black to bronze (biotite), with grey quartz and little feldspar; splits into wavy sheets under about 1 cm; often red garnets.', fr: 'Paillettes de mica visibles et scintillantes, toutes parallèles, argentées (muscovite) ou noires à bronze (biotite), avec du quartz gris et peu de feldspath ; se débite en feuillets ondulés de moins de 1 cm environ ; souvent des grenats rouges.' },
     origin: { en: 'A mudstone metamorphosed further than phyllite: its clays have become micas large enough to see.', fr: 'Une argilite plus métamorphisée qu’une phyllade : ses argiles sont devenues des micas assez gros pour être vus.' },
     like: [L('phyllite', 'micas too small to see one by one.', 'micas trop petits pour être vus un à un.'), L('gneiss', 'in bands, more feldspar, splits poorly.', 'en bandes, plus de feldspath, se débite mal.')],
-    caveat: { en: 'The starting key’s “metallic lustre” is misleading: micas glitter, but they are not metallic minerals.', fr: 'L’« éclat métallique » de la clé de départ induit en erreur : les micas scintillent, mais ce ne sont pas des minéraux métalliques.' },
+    caveat: { en: 'Micas glitter but are not metallic minerals; lustre alone does not identify the minerals making the foliation.', fr: 'Les micas scintillent mais ne sont pas des minéraux métalliques ; l’éclat seul ne suffit pas à identifier les minéraux qui forment la foliation.' },
     src: ['brgm-litho', 'bgs-met', 'cnpf', 'earle-ch7', 'earle-ch2'],
   },
   metabasite: {

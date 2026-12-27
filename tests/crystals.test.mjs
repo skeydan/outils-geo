@@ -210,7 +210,7 @@ test('crystals: the Bravais matrix matches the 14 lattices', () => {
   assert.equal(BRAVAIS.length, 14);
 });
 
-test('crystals: the sheet mineral data are complete and sourced', () => {
+test('crystals: the chemical mineral data are complete and sourced', () => {
   for (const key of Object.keys(CHEM)) {
     assert.ok(CHEM[key].en && CHEM[key].fr, key);
   }

@@ -4,7 +4,7 @@ Small tools for anyone learning geology and geochemistry. French and English
 (follows the browser language, with a switch), light and dark, works on
 phones. A static site: no backend, no build step, no tracking, no cookies.
 Every fact and number comes from a cited source, listed at the bottom of
-each tool. A sibling of `outils-plantes`, with the same shell.
+each tool.
 
 One page (`site/index.html`) with a tab bar at the top, one tab per tool.
 There is no separate home page: the site opens on the first tab.
@@ -72,23 +72,24 @@ The state is kept in the route (`#/weathering?m=albite&xi=-2.6&sys=Na`).
   crystals, grain size, glass, hardness…), the path so far as clickable
   steps, a back button and “start again”. Under each question, “How to
   tell” explains the test (how to do it, what to look at, care with acid
-  and glass), with our own schematic drawings and open-licence photos. It
-  leads to 44 common rocks (loose sediments, sedimentary, volcanic,
-  plutonic, metamorphic); each card gives what to check, how it forms, the
-  look-alikes (links to their cards), the limits (thin section, chemistry)
-  and the names in French, English and German. Below the key: an index of
-  all rocks (each opens the shortest path to it), all tests explained, the
-  keys compared (French, British, American and German), what was changed in
-  the starting key, the sources and the photo credits.
-  - **Inspiration**: the video “CLÉ de DÉTERMINATION des PRINCIPALES
-    ROCHES” (6 May 2020, playlist “ROCHES”) of the French YouTube channel
-    GÉO Logique (Yves Hardouin, with Fabrice Redois), credited in the tab;
-    the channel's account is now closed. We started from a hand-drawn flow
-    chart summarising it, reworked its structure and sourced every
-    criterion. The flow chart's duplicate node names, the granite and
-    gabbro under “oriented structures”, and greenschist / blueschist /
-    eclogite “by colour” are fixed; greenschist and blueschist are one result
-    with a thin-section warning (facies, not rock names, for the BGS).
+  and glass), with schematic drawings and open-licence photos. It leads to
+  44 common rocks (loose sediments, sedimentary, volcanic, plutonic,
+  metamorphic); each card gives what to check, how it forms, the look-alikes
+  (links to their cards), the limits (thin section, chemistry) and the names
+  in French, English and German. Below the key: an index of all rocks (each
+  opens the shortest path to it), all tests explained, reference keys and
+  classifications, the identification method, sources and photo credits.
+  - **Reference resource**: the video “CLÉ de DÉTERMINATION des PRINCIPALES
+    ROCHES” (6 May 2020, playlist “ROCHES”) by GÉO Logique (Yves Hardouin,
+    with Fabrice Redois) is credited in the tab as a general educational
+    resource. The criteria are documented by the other sources listed.
+  - **Identification notes**: plutonic rocks are reached through interlocking
+    crystals without a preferred orientation; bedding, foliation and splitting
+    are defined separately; greenschist and blueschist form one result with a
+    facies and thin-section warning; colour alone does not decide metamorphic
+    facies, and fine volcanic rock names remain provisional without chemical
+    analysis. These rules appear with their sources in the test explanations
+    and rock cards.
   - **Structure**: the key is data (`js/data.js`); `js/walk.js` walks a path
     and checks the graph (every node reached, no loop, unique answer ids,
     every rock reached, every answer, test and rock sourced, English and
@@ -103,34 +104,27 @@ The path is kept in the route as answer ids (`#/rocks?p=coherent.none.crystals`)
   lattices and the centrings available in each system; the 32 crystal classes
   with Hermann–Mauguin, Schönflies, typical forms, Pearson symbol, symmetry
   elements and a checked mineral example; Miller indices and four common forms
-  (cube, octahedron, hexagonal prism, rhombohedron); the seven plates of forms
-  reproduced from the course sheet; a filterable table of 39 reference minerals
-  with system, class, space group, habit, cleavage and source; a chemical
-  classification table (hardness, density, fluorescence, occurrence) keeping
-  all 28 entries of the sheet; a comparison table of the seven systems; a
+  (cube, octahedron, hexagonal prism, rhombohedron); a gallery of forms and
+  specimen photographs from mindat.org, with credits; a filterable table of 39
+  reference minerals with system, class, space group, habit, cleavage and
+  source; a chemical classification table (hardness, density, fluorescence,
+  occurrence) with 28 entries; a comparison table of the seven systems; a
   print/PDF view (data sheet + comparison table + sources); a step-by-step
-  method for finding the system of a hand specimen; common confusions
+  method for finding the system of a hand specimen; and common confusions
   (isometric = cubic, rhombohedral is a lattice setting, 32 point groups vs
-  230 space groups, habit is not proof); and the corrections made to the
-  starting course notes. The cells are illustrative: the lengths are chosen
-  to compare the seven shapes on screen, while the constraints (equalities,
-  right angles, 120°) are the real content.
-  - **Corrections**: the trigonal cell given as a tetragonal one; the five
-    trigonal classes placed under “hexagonal”; pyrite in 23 and 2/m3̄ (it is
-    m3̄); gypsum as P2₁/c (it is I2/a); “ferrosélénite” as cubic P2₁3 (it is
-    ferroselite, orthorhombic Pnnm); anapaite's formula, hardness and density;
-    talc as triclinic 1̄ (it is usually monoclinic 2/m); heulandite as C2/c
-    (heulandite-Ca is C2/m); chalcedony as a single crystal; the class name
-    “rhombohedral 3̄m”; the “20 minerals” heading (the sheet lists 28); the
-    triclinic “no constraint”; several form indices (pinacoids called prisms,
-    hextetrahedra indexed {110}); and many repeated or wrong mineral examples.
-    Every correction is sourced in the tab and in the feedback file.
+  230 space groups, habit is not proof). The cells are illustrative: the
+  lengths are chosen to compare the seven shapes on screen, while the
+  constraints (equalities, right angles, 120°) are the real content.
+  - **Data notes**: amorphous materials have no crystal system; chalcedony is
+    treated as microcrystalline quartz rather than a single crystal. Mineral
+    systems, classes, space groups and physical data are given with their
+    sources in the tables and notes.
   - **Structure**: the data are in `js/data.js` (systems, families, Bravais
     lattices and matrix, classes and class forms, forms, minerals, amorphous
-    solids, chemical classes, confusions, fixes); `js/draw.js` builds the SVGs
-    from the cell parameters; `img/` holds the seven plates extracted from the
-    course sheet; `tests/crystals.test.mjs` checks the counts, cross-references
-    and that every plate file exists.
+    solids, chemical classes and confusions); `js/draw.js` builds the SVGs from
+    the cell parameters; `js/figures.js` records the Mindat figures and credits;
+    `img/` holds the forms and specimen photographs; `tests/crystals.test.mjs`
+    checks the counts, cross-references, sources, credits and image files.
 
 The state is kept in the route (`#/crystals?s=trigonal&m=trigonal`; add
 `&v=table` for the comparison-table view).
@@ -215,20 +209,20 @@ npm i && npm run e2e   # browser checks with Playwright, BASE=http://localhost:9
   Pédro's 10⁻⁴·⁷ M limit lies between the data sets; rate constants,
   Arrhenius, shrinking-sphere formula, the broad Goldich order.
 - `tests/rocks.test.mjs`: the key has no structural problem; the checker
-  catches the errors of the source key (duplicate ids, missing node, loop,
-  unreachable rock, unsourced answer); every rock reached in at most seven
-  questions; known paths; granite, gabbro, diorite and peridotite never
-  under “foliated”; greenschist and blueschist one result with a
-  thin-section caveat; photos exist, are small and openly licensed; every
-  source cited.
+  catches structural and sourcing errors (duplicate ids, missing node, loop,
+  unreachable rock, unsourced answer); every rock is reached in at most seven
+  questions; known paths; plutonic rocks never appear under “foliated”;
+  greenschist and blueschist form one result with facies and thin-section
+  caveats; the other scientific notes and reference tables are checked; photos
+  exist, are small and openly licensed; every source is cited.
 - `tests/crystals.test.mjs`: six families and seven systems; 32 classes and
   14 Bravais lattices; the family counts add up (32 classes, 230 space
   groups, 14 lattices); every class assigned to exactly one system; every
   class has a Pearson symbol and typical forms; the Bravais matrix matches
   the lattices (the hexagonal P lattice is shared); every mineral's system
   and class agree and every mineral appears in its system's examples; the 25
-  crystalline and 3 amorphous entries of the sheet have complete chemical
-  data and sources; every plate file exists; forms, confusions and fixes cite
+  crystalline and 3 amorphous entries have complete chemical data and sources;
+  every Mindat figure file exists and is credited; forms and confusions cite
   known sources.
 - `scripts/e2e.mjs`: screenshots (desktop and phone, light and dark, French
   and English, into `/tmp/geo-shots`); the tab bar (ARIA roles and links,
@@ -266,7 +260,7 @@ site/
   app/main.js                      tab bar, panels, routing, in-page anchors
   app/router.js                    routes #/<tab>?<state> (no DOM, unit-tested)
   app/tabs.js                      the list of tabs
-  assets/                          shell shared with outils-plantes (site.css, site.js, ui.js)
+  assets/                          shared shell (site.css, site.js, ui.js)
   tabs/weathering/css/             styles of the weathering tab
   tabs/weathering/js/formula.js    formulas, exact balancing
   tabs/weathering/js/thermo.js     data sets, log K(T), dissolution reactions
@@ -275,43 +269,43 @@ site/
   tabs/weathering/js/diagram.js    stability fields and boundaries
   tabs/weathering/js/kinetics.js   rates, lifetimes
   tabs/weathering/js/minerals.js   starting minerals, steps, names, notes
-  tabs/weathering/js/charts.js     our SVG drawings
+  tabs/weathering/js/charts.js     SVG drawings
   tabs/weathering/js/app.js        the tab: mount(), controls, rendering
   tabs/rocks/js/data.js            the key: questions, tests, rocks (FR/EN)
-  tabs/rocks/js/sources.js         sources, keys compared, changes to the starting key
+  tabs/rocks/js/sources.js         published sources and reference keys
   tabs/rocks/js/photos.js          photo credits (Wikimedia Commons)
   tabs/rocks/js/walk.js            walking and checking the key (no DOM)
-  tabs/rocks/js/drawings.js        our schematic SVG drawings
+  tabs/rocks/js/drawings.js        schematic SVG drawings
   tabs/rocks/js/app.js             the tab: mount(), one question at a time
   tabs/rocks/img/                  photos, resized WebP
   tabs/crystals/js/data.js         systems, families, Bravais lattices and matrix, classes, forms, minerals, amorphous solids, chemical classes
-  tabs/crystals/js/sources.js      sources and the corrections to the course notes
-  tabs/crystals/js/draw.js         unit cells, symmetry sketches and forms (our SVG)
+  tabs/crystals/js/sources.js      published sources
+  tabs/crystals/js/figures.js      Mindat figure files and credits
+  tabs/crystals/js/draw.js         unit cells, symmetry sketches and forms (SVG)
   tabs/crystals/js/app.js          the tab: mount(), system selector, comparison table, filters, print view
-  tabs/crystals/img/               seven plates of forms extracted from the course sheet
+  tabs/crystals/img/               forms and specimen photographs from Mindat
 deploy/default.conf.template nginx config
 tests/                       node:test unit tests
 scripts/                     e2e browser checks, data-base check
 ```
 
-## Sources and respect
+## Sources and attribution
 
-Texts and drawings are original (no copied text, code or figures). The
-rock key's photos come from Wikimedia Commons (CC0, public domain, CC BY,
-CC BY-SA), resized and recompressed, each with author, licence and link
-under the photo and in the tab's credits list. Numbers
-are copied from the sources listed in the tool, with unit conversions only
-(kcal to kJ); our own calculations (reaction path, per-Al fields, lifetimes,
-the words attached to the leaching slider) are labelled as such. The two
-external comparisons are cited as data sets, not reproduced. Colours: an
-earthy ordinal ramp for weathering stage (order and contrast checked in
-both themes), two categorical colours for the silica chart (contrast
-checked), the cyan mark for "your water"; field names are written
+The rock key's photos come from Wikimedia Commons (CC0, public domain,
+CC BY 2.0/3.0, CC BY-SA 2.0/3.0/4.0), resized and recompressed, each with
+author, licence and link under the photo and in the tab's credits list.
+Crystal forms and specimen photographs from Mindat retain their article and
+photographer credits. Numbers are taken from the sources listed in each tool,
+with unit conversions (kcal to kJ). Calculated values (reaction path, per-Al
+fields, lifetimes and leaching-slider labels) are derived from those data and
+labelled in the interface. The two external comparisons are cited as data sets,
+not reproduced. Colours: an earthy ordinal ramp for weathering stage (order and
+contrast checked in both themes), two categorical colours for the silica chart
+(contrast checked), and the cyan mark for "your water"; field names are written
 in the fields, so colour is never the only cue.
 
-## Licence and credits
+## Source licences and credits
 
-Code: MIT, see [LICENSE](LICENSE). Text, data tables and our own drawings:
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), unless
-stated otherwise. Third-party images keep their own licence as credited.
-The rock key's photographs come from Wikimedia Commons under the licence credited with each photo (CC0, public domain, CC BY 2.0/3.0, CC BY-SA 2.0/3.0/4.0). Each photo keeps its own licence; resized versions of CC BY-SA photos are shared under the same CC BY-SA version, as credited under each photo and in the tab's credits list.
+Third-party images and figures keep their own licence as credited;
+resized CC BY-SA photos are shared under the same CC BY-SA version, as indicated
+with each photo.

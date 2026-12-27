@@ -15,8 +15,8 @@ const DICT = {
   'tabs.loading': { en: 'Loading…', fr: 'Chargement…' },
   'tabs.failed': { en: 'This tool could not be loaded. Reload the page to try again.', fr: 'Cet outil n’a pas pu être chargé. Rechargez la page pour réessayer.' },
   footer: {
-    en: 'Independent personal project. No tracking, no cookies. Texts and drawings are original; data come from the sources listed in each tool.',
-    fr: 'Projet personnel indépendant. Ni pistage ni cookies. Textes et dessins originaux ; les données viennent des sources citées dans chaque outil.',
+    en: 'No tracking, no cookies. Data come from the sources listed in each tool.',
+    fr: 'Ni pistage ni cookies. Les données viennent des sources citées dans chaque outil.',
   },
   ...Object.fromEntries(TABS.map((t) => [`tab.${t.id}`, t.label])),
 };

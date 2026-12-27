@@ -45,8 +45,8 @@ export const parsePath = (s) => String(s ?? '').split('.').map((x) => x.trim()).
 export const formatPath = (ids) => ids.join('.');
 
 /**
- * Check the key for the mistakes found in the hand-drawn source key and
- * for missing material. Returns a list of problems (empty when all is well).
+ * Check the key for structural problems and missing material.
+ * Returns a list of problems (empty when all is well).
  * rocks: {id: {...}}, tests: {id: {...}}, sources: [{id}], photos: {id: {...}}.
  */
 export function checkKey(key, rocks, tests, sources, photos = {}) {

@@ -78,7 +78,6 @@ details.rk-test > summary { cursor: pointer; font-weight: 650; min-height: 32px;
 .rk-index-cols h3 { margin: 8px 0 2px; }
 .rk-tests-grid { display: grid; gap: 18px; }
 .rk-tests-grid .rk-test { border-top: 1px solid var(--hairline); padding-top: 12px; }
-.rk-fixes { padding-left: 1.1em; display: grid; gap: 6px; font-size: 0.93rem; }
 .rk .table-scroll { overflow-x: auto; }
 .rk table.data { border-collapse: collapse; font-size: 0.88rem; width: 100%; }
 .rk table.data th, .rk table.data td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
